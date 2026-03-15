@@ -121,9 +121,129 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-sans;
   }
   html {
     @apply font-sans;
   }
+}
+
+/* Homepage / landing animations */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.animate-in {
+  animation: fadeUp 0.6s ease both;
+}
+
+.animate-hidden {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+/* Page transitions — Apple-like ease */
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-enter {
+  animation: pageEnter 0.4s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+}
+
+/* Cursor ripple (antigravity-style) */
+@keyframes rippleExpand {
+  from {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.35;
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0;
+  }
+}
+
+/* Smooth transitions for interactive elements — Apple/Stripe-like */
+@media (prefers-reduced-motion: no-preference) {
+  a, button, [role="button"] {
+    transition-property: color, background-color, border-color, opacity, transform, box-shadow;
+    transition-duration: 0.32s;
+    transition-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1);
+  }
+}
+
+/* Architectural / process background */
+@keyframes float-slow {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(8px, -12px) rotate(2deg); }
+  50% { transform: translate(-6px, 8px) rotate(-1deg); }
+  75% { transform: translate(10px, 4px) rotate(1deg); }
+}
+
+@keyframes float-medium {
+  0%, 100% { transform: translate(0, 0); }
+  33% { transform: translate(-10px, -8px); }
+  66% { transform: translate(6px, 10px); }
+}
+
+@keyframes line-flow {
+  0% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -40; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 0.25; }
+}
+
+@keyframes drift-x {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(20px); }
+}
+
+@keyframes drift-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+.bg-orb-float-slow {
+  animation: float-slow 20s ease-in-out infinite;
+}
+.bg-orb-float-medium {
+  animation: float-medium 15s ease-in-out infinite;
+}
+.pulse-glow {
+  animation: pulse-glow 4s ease-in-out infinite;
 }
